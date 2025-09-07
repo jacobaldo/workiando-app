@@ -92,8 +92,8 @@ android {
         applicationId 'com.chambea_pe_app'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 14
-        versionName "1.14.0"
+        versionCode 16
+        versionName "1.16.0"
     }
     signingConfigs {
         debug {
