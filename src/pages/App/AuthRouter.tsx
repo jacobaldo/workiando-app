@@ -1,58 +1,59 @@
-import React, {useContext} from 'react';
-import {MyAppProps} from './types';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import React, { useContext } from "react";
+import { MyAppProps } from "./types";
 
-import SelectRecordType from '../SelectRecordType';
-import ConfigureEmploye from '../ConfigureEmploye';
-import TermsAndConditions from '../TermsAndConditions';
-import PublishedSucces from '../PublishedSuccess';
-import TypeEmployer from '../TypeEmployer';
-import WorkDetail from '../WorkDetail';
-import RegisteredWorks from './Drawer/Screens/ RegisteredWorks';
-import AcceptedWorks from './Drawer/Screens/AcceptedJobs';
-import MyPublishedWorks from '../MyPublishedWorks';
-import DrawerNavigation from './Drawer/DrawerNavigation';
-import {ThemeContext} from '../../provider/ThemeProvider';
-import RequestedEmployes from '../RequestedEmployes';
-import LocationList from '../LocationList';
-import SelectLocation from '../SelectLocation';
-import EditProfile from '../EditProfile';
-import Profile from '../Profile';
-import AdminUserAndWorks from './Drawer/Screens/AdminUsersAndWorks';
-import CreateCategories from './Drawer/Screens/CreateCategories';
-import ConfirmPayEmploye from '../ConfirmPayEmploye';
-import SuscribeMembershipUser from '../SuscribeMembershipUser';
-import JobsCategory from '../JobsCatagory';
-import ProposalsReceived from '../ProposalsReceived';
-import SelectPreferences from '../SelectPreferences';
-import {useUser} from '../../provider/AuthProvider';
+import { useUser } from "../../provider/AuthProvider";
+import { ThemeContext } from "../../provider/ThemeProvider";
+import ConfigureEmploye from "../ConfigureEmploye";
+import ConfirmPayEmploye from "../ConfirmPayEmploye";
+import EditProfile from "../EditProfile";
+import JobsCategory from "../JobsCatagory";
+import LocationList from "../LocationList";
+import MyPublishedWorks from "../MyPublishedWorks";
+import Profile from "../Profile";
+import ProposalsReceived from "../ProposalsReceived";
+import PublishedSucces from "../PublishedSuccess";
+import RequestedEmployes from "../RequestedEmployes";
+import SelectLocation from "../SelectLocation";
+import SelectPreferences from "../SelectPreferences";
+import SelectRecordType from "../SelectRecordType";
+import SuscribeMembershipUser from "../SuscribeMembershipUser";
+import TermsAndConditions from "../TermsAndConditions";
+import TypeEmployer from "../TypeEmployer";
+import WorkDetail from "../WorkDetail";
+import DrawerNavigation from "./Drawer/DrawerNavigation";
+import RegisteredWorks from "./Drawer/Screens/ RegisteredWorks";
+import AcceptedWorks from "./Drawer/Screens/AcceptedJobs";
+import AdminUserAndWorks from "./Drawer/Screens/AdminUsersAndWorks";
+import CreateCategories from "./Drawer/Screens/CreateCategories";
 
 const Stack = createNativeStackNavigator<MyAppProps>();
 
 const AuthRouter = () => {
-  const {theme} = useContext(ThemeContext);
+  const { theme } = useContext(ThemeContext);
   const {
-    authState: {user},
+    authState: { user },
   } = useUser();
 
   return (
     <Stack.Navigator
       initialRouteName={
         user?.categoryIds && user?.categoryIds.length >= 3
-          ? 'Home'
-          : 'SelectPreferences'
+          ? "Home"
+          : "SelectPreferences"
       }
       screenOptions={{
         // headerShown: false,
         headerStyle: {
           backgroundColor: theme.backgroundColor, // Color de fondo del encabezado
         },
-        headerTitleAlign: 'center', // Alinear el título al centro
+        headerTitleAlign: "center", // Alinear el título al centro
         headerTintColor: theme.textColor, // Color del texto del encabezado
         headerTitleStyle: {
-          fontWeight: 'bold',
+          fontWeight: "bold",
         },
-      }}>
+      }}
+    >
       <Stack.Screen
         name="Home"
         component={DrawerNavigation}
@@ -63,10 +64,10 @@ const AuthRouter = () => {
       <Stack.Screen
         name="SelectPreferences"
         component={SelectPreferences}
-        initialParams={{type: 'create'}}
-        options={({route}) => ({
-          headerShown: route.params?.type === 'create' ? false : true,
-          title: 'Selecciona tu Preferencia',
+        initialParams={{ type: "create" }}
+        options={({ route }: any) => ({
+          headerShown: route.params?.type === "create" ? false : true,
+          title: "Selecciona tu Preferencia",
         })}
       />
       <Stack.Screen name="SelectRecordType" component={SelectRecordType} />
@@ -74,7 +75,7 @@ const AuthRouter = () => {
         name="ConfigureEmploye"
         component={ConfigureEmploye}
         options={{
-          title: 'Registra tu anuncio',
+          title: "Registra tu anuncio",
         }}
       />
       <Stack.Screen name="TermsAndConditions" component={TermsAndConditions} />
@@ -83,27 +84,27 @@ const AuthRouter = () => {
         name="EditProfile"
         component={EditProfile}
         options={{
-          title: 'Editar Perfil',
+          title: "Editar Perfil",
         }}
       />
       <Stack.Screen name="TypeEmployer" component={TypeEmployer} />
       <Stack.Screen
         name="SelectLocation"
         component={SelectLocation}
-        options={{title: 'Elije la Dirección'}}
+        options={{ title: "Elije la Dirección" }}
       />
       <Stack.Screen
         name="WorkDetail"
         component={WorkDetail}
         options={{
-          title: 'Detalle del anuncio',
+          title: "Detalle del anuncio",
         }}
       />
       <Stack.Screen
         name="RegisteredWorks"
         component={RegisteredWorks}
         options={{
-          title: 'Anuncios Registrados',
+          title: "Anuncios Registrados",
           // header: props => (
           //   <Appbar.Header>
           //     <Appbar.BackAction onPress={() => props.navigation.goBack()} />
@@ -121,34 +122,34 @@ const AuthRouter = () => {
         name="ProposalsReceived"
         component={ProposalsReceived}
         options={() => ({
-          title: 'Propuestas',
+          title: "Propuestas",
         })}
       />
       <Stack.Screen
         name="AcceptedWorks"
         component={AcceptedWorks}
         options={() => ({
-          title: 'Anuncios Aceptados',
+          title: "Anuncios Aceptados",
         })}
       />
       <Stack.Screen
         name="ConfirmPayEmploye"
         component={ConfirmPayEmploye}
         options={() => ({
-          title: 'Selecciona Pago',
+          title: "Selecciona Pago",
         })}
       />
       <Stack.Screen
         name="SuscribeMembershipUser"
         component={SuscribeMembershipUser}
         options={() => ({
-          title: 'Selecciona tu Membresia',
+          title: "Selecciona tu Membresia",
         })}
       />
       <Stack.Screen
         name="AdminUserAndWorks"
         component={AdminUserAndWorks}
-        options={({route}) => ({
+        options={({ route }: any) => ({
           title: route.params?.title,
         })}
       />
@@ -156,34 +157,34 @@ const AuthRouter = () => {
         name="RequestedEmployes"
         component={RequestedEmployes}
         options={{
-          title: 'Mis Postulaciones',
+          title: "Mis Postulaciones",
         }}
       />
       <Stack.Screen
         name="MyPublishedWorks"
         component={MyPublishedWorks}
         options={{
-          title: 'Mis Anuncios',
+          title: "Mis Anuncios",
         }}
       />
       <Stack.Screen
         name="LocationList"
         component={LocationList}
         options={{
-          title: 'Selecciona una ubicacion',
+          title: "Selecciona una ubicacion",
         }}
       />
       <Stack.Screen
         name="CreateCategories"
         component={CreateCategories}
         options={{
-          title: 'Registrar',
+          title: "Registrar",
         }}
       />
       <Stack.Screen
         name="JobsCategory"
         component={JobsCategory}
-        options={({route}) => ({
+        options={({ route }: any) => ({
           title: route.params?.nameCategory,
         })}
       />
@@ -191,7 +192,7 @@ const AuthRouter = () => {
         name="Profile"
         component={Profile}
         options={{
-          title: '',
+          title: "",
         }}
       />
     </Stack.Navigator>

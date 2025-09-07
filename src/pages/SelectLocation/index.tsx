@@ -1,19 +1,19 @@
-import React, {useContext} from 'react';
-import {View} from 'react-native';
-import {styles} from './styles';
-import MapView, {Circle, Marker} from 'react-native-maps';
-import {MyAppProps} from '../App/types';
-import {StackScreenProps} from '@react-navigation/stack';
-import {Button} from '../../components/Button';
-import {ThemeContext} from '../../provider/ThemeProvider';
-import {InputField} from '../../components/InputField';
-import useSelectLocation from './hooks';
-import {Text} from 'react-native-paper';
-import Slider from '@react-native-community/slider';
-interface Props extends StackScreenProps<MyAppProps, 'SelectLocation'> {}
-const SelectLocation = ({navigation, route}: Props) => {
-  const {data} = route.params;
-  const {theme} = useContext(ThemeContext);
+import Slider from "@react-native-community/slider";
+import { StackScreenProps } from "@react-navigation/stack";
+import React, { useContext } from "react";
+import { View } from "react-native";
+import MapView, { Circle, Marker } from "react-native-maps";
+import { Text } from "react-native-paper";
+import { Button } from "../../components/Button";
+import { InputField } from "../../components/InputField";
+import { ThemeContext } from "../../provider/ThemeProvider";
+import { MyAppProps } from "../App/types";
+import useSelectLocation from "./hooks";
+import { styles } from "./styles";
+interface Props extends StackScreenProps<MyAppProps, "SelectLocation"> {}
+const SelectLocation = ({ navigation, route }: Props) => {
+  const { data } = route.params;
+  const { theme } = useContext(ThemeContext);
   const {
     confirmDir,
     newCoords,
@@ -28,7 +28,7 @@ const SelectLocation = ({navigation, route}: Props) => {
     radius,
     setRadius,
     setRegionAddress,
-  } = useSelectLocation({data, navigation});
+  } = useSelectLocation({ data, navigation });
 
   return (
     <View style={styles.flex1}>
@@ -51,19 +51,14 @@ const SelectLocation = ({navigation, route}: Props) => {
             setRegionAddress(regionChange);
             setNewLocation(regionChange);
           }}
-          onRegionChange={e => {
+          onRegionChange={(e) => {
             setNewLocation(e);
-          }}>
+          }}
+        >
           <Marker
             coordinate={newLocation}
             // onDragEnd={e => newCoords(e.nativeEvent, true)}
-          >
-            {/* <Image
-              source={require('../../../../assets/marker-keola.png')}
-              style={{height: 70, width: 70}}
-              resizeMode="contain"
-            /> */}
-          </Marker>
+          ></Marker>
           <Circle
             center={newLocation}
             radius={radius}
@@ -76,7 +71,8 @@ const SelectLocation = ({navigation, route}: Props) => {
         style={{
           ...styles.containerInput,
           backgroundColor: theme.backgroundColor,
-        }}>
+        }}
+      >
         <View style={styles.container_input}>
           <InputField value={textAddress} editable={false} label="Dirección" />
         </View>
@@ -84,7 +80,7 @@ const SelectLocation = ({navigation, route}: Props) => {
         <View style={styles.container_input}>
           <InputField
             value={textCountry}
-            onChange={e => setAddress(e)}
+            onChange={(e) => setAddress(e)}
             editable={false}
             label="Ciudad"
           />
@@ -93,7 +89,7 @@ const SelectLocation = ({navigation, route}: Props) => {
         <View style={styles.container_input}>
           <InputField
             value={textCountry}
-            onChange={e => setReference(e)}
+            onChange={(e) => setReference(e)}
             label="Casa/Apto (Referencias)"
             placeholder="Escribe el número de la casa o apartamento"
           />
@@ -101,12 +97,12 @@ const SelectLocation = ({navigation, route}: Props) => {
 
         <View style={styles.kmstyle}>
           <Slider
-            style={{width: '90%', height: 50}}
+            style={{ width: "90%", height: 50 }}
             minimumValue={1000}
             maximumValue={50000}
             step={1000}
             value={radius}
-            onValueChange={value => setRadius(value)}
+            onValueChange={(value) => setRadius(value)}
             minimumTrackTintColor={theme.primary100}
             maximumTrackTintColor={theme.textColor}
             thumbTintColor={theme.primary100}
@@ -116,7 +112,7 @@ const SelectLocation = ({navigation, route}: Props) => {
 
         <Button
           type="primary"
-          btnText={loading ? 'VERIFICANDO...' : 'Confirmar Ubicacion'}
+          btnText={loading ? "VERIFICANDO..." : "Confirmar Ubicacion"}
           onPress={confirmDir}
           loading={loading}
         />

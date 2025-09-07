@@ -26,7 +26,5 @@
 	<true></true>
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
-	<!-- <key>GOOGLE_APP_ID</key>
-	<string>1:530045422051:ios:bf95b5a130b8222afb38d6</string> -->
 </dict>
 </plist>

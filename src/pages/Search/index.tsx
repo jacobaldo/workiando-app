@@ -30,10 +30,9 @@ import { Work } from "./types";
 // import CaroucelCompounet from '../../components/2.Molecules/Caroucel';
 // import Logo from './../../assets/svg/aa.svg';
 
-// interface Props extends DrawerScreenProps<MyAppProps, "Search"> {}
 const Search = () => {
   const { theme } = useTheme();
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const {
     setSearchText,
     searchText,

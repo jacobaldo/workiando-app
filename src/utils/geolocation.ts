@@ -1,29 +1,7 @@
-import {PermissionsAndroid, Platform} from 'react-native';
-import Geolocation from 'react-native-geolocation-service';
-import Geocoder from 'react-native-geocoding';
-import {analizingDirections} from './others';
+import Geocoder from "react-native-geocoding";
+import { analizingDirections1 } from "./others";
 
-export const locationPermissions = async () => {
-  if (Platform.OS === 'ios') {
-    return Geolocation.requestAuthorization('whenInUse')
-      .then(status => {
-        return status;
-      })
-      .catch(error => {
-        console.error('Error al solicitar permisos de ubicación:', error);
-      });
-  }
-
-  if (Platform.OS === 'android') {
-    const res = await PermissionsAndroid.request(
-      PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
-    );
-    return res;
-  }
-};
-export const getPosition = Geolocation.getCurrentPosition;
-
-export const getAddress = async ({latitude, longitude}: any) => {
+export const getAddress = async ({ latitude, longitude }: any) => {
   try {
     const json = await Geocoder.from(latitude, longitude); // TO-REVIEW: disabled temporarily
     let addressComponent = json; // TO-REVIEW: disabled temporarily
@@ -31,9 +9,9 @@ export const getAddress = async ({latitude, longitude}: any) => {
     const result2 = addressComponent.results[1]; // TO-REVIEW: disabled temporarily
     const result3 = addressComponent.results[2]; // TO-REVIEW: disabled temporarily
 
-    let address1 = analizingDirections(result1); // TO-REVIEW: disabled temporarily
-    let address2 = analizingDirections(result2); // TO-REVIEW: disabled temporarily
-    let address3 = analizingDirections(result3); // TO-REVIEW: disabled temporarily
+    let address1 = analizingDirections1(result1); // TO-REVIEW: disabled temporarily
+    let address2 = analizingDirections1(result2); // TO-REVIEW: disabled temporarily
+    let address3 = analizingDirections1(result3); // TO-REVIEW: disabled temporarily
     let addressFinal = {}; // TO-REVIEW: disabled temporarily
     if (!!address1.city && !!address1.street) {
       addressFinal = address1;
@@ -58,14 +36,14 @@ export const getAddress = async ({latitude, longitude}: any) => {
   } catch (error) {
     console.warn(error);
     return {
-      home: '',
-      street: 'Av Victor A. Belaunde',
-      city: 'San Isidro',
-      region: 'Lima',
-      country: 'Peru',
-      country_code: 'PE',
-      postal_code: '51',
-      formatted_address: 'Av Victor A. Belaunde, San Isidro, Lima, Peru',
+      home: "",
+      street: "Av Victor A. Belaunde",
+      city: "San Isidro",
+      region: "Lima",
+      country: "Peru",
+      country_code: "PE",
+      postal_code: "51",
+      formatted_address: "Av Victor A. Belaunde, San Isidro, Lima, Peru",
       latitude: -12.096388,
       longitude: -77.035987,
     };

@@ -17,18 +17,14 @@ import {
 import { SaveInitAddress } from "../../redux/InitAddress/AddressAcction";
 import { setSubscription } from "../../redux/Subscriptions/subscriptionAcction";
 import useAxiosGet from "../../services/apiGet";
-import {
-  getAddress,
-  getPosition,
-  locationPermissions,
-} from "../../utils/geolocation";
-// import { useSubscribeNotification } from "../../utils/notification/notification.utils";
+
+import * as Location from "expo-location";
+import { getAddress } from "../../../src/utils/geolocation";
 import { AllCategories, Subscription, Work } from "./types";
 
 const useSearch = ({ navigation }: any) => {
   const dispatch = useDispatch();
   const { requestLocationPermission } = useCurrentLocation();
-  // const { subscribe } = useSubscribeNotification();
   const {
     authState: { user },
   } = useUser();
@@ -66,19 +62,21 @@ const useSearch = ({ navigation }: any) => {
     }
   };
   const getLocation = async () => {
-    const resLocation = await locationPermissions();
+    const { status } = await Location.requestForegroundPermissionsAsync();
 
-    if (resLocation === "granted") {
-      getPosition(async (position) => {
-        const address = await getAddress(position.coords);
-
-        if (address) {
-          const body = { ...address, radio: 30 };
-          dispatch(SaveInitAddress(body));
-          await saveListAddresses(body);
-          saveLocationUser(body);
-        }
+    if (status === "granted") {
+      const position = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.High,
       });
+
+      const address = await getAddress(position.coords);
+      if (address) {
+        const body = { address, radio: 30 };
+
+        dispatch(SaveInitAddress(body));
+        await saveListAddresses(body);
+        saveLocationUser(body);
+      }
     }
   };
   const getUbications = async () => {

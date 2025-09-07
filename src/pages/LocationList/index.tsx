@@ -10,9 +10,10 @@ import {
   View,
 } from "react-native";
 import { showMessage } from "react-native-flash-message";
-import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
+import GooglePlacesTextInput from "react-native-google-places-textinput";
 import { Text } from "react-native-paper";
 import { API_KEY } from "../../../src/services/api";
+import { analizingDirections } from "../../../src/utils/others";
 import { colors } from "../../constants/colors";
 import { ThemeContext } from "../../provider/ThemeProvider";
 import { MyAppProps } from "../App/types";
@@ -113,111 +114,48 @@ const LocationList = ({ navigation }: Props) => {
         backgroundColor: theme.backgroundColor,
       }}
     >
-      <GooglePlacesAutocomplete
-        placeholder="Search"
-        onPress={(data, details = null) => {
-          // 'details' is provided when fetchDetails = true
-          console.log(data, details);
-        }}
-        query={{
-          key: API_KEY,
-          language: "es",
-        }}
-      />
-      {/* <GooglePlacesAutocomplete
-        renderLeftButton={() => (
-          <Icon name="map-marker" color={colors.primary.primary100} size={30} />
-        )}
-        placeholder="Ingresa una dirección"
+      <GooglePlacesTextInput
+        placeHolderText="Ingresa una dirección"
         fetchDetails={true}
-        onPress={async (data, details = null) => {
-          console.log("details", details);
-
-          const jsonAdress = await analizingDirections(details);
-          const dataJson = {
-            ...jsonAdress,
-            latitude: details?.geometry?.location.lat,
-            longitude: details?.geometry?.location.lng,
-          };
+        apiKey={API_KEY}
+        languageCode="es"
+        detailsFields={["formattedAddress", "location", "addressComponents"]}
+        onPlaceSelect={({ details }) => {
+          const jsonAdress = analizingDirections(details);
           navigation.navigate("SelectLocation", {
-            data: dataJson,
+            data: jsonAdress,
             navigation: navigation,
           });
         }}
-        query={{
-          key: API_KEY,
-          language: "es",
-        }}
-        enablePoweredByContainer={false}
-        suppressDefaultStyles={true}
-        // filterReverseGeocodingByTypes={[
-        //   "locality",
-        //   "administrative_area_level_3",
-        // ]}
-        // filterReverseGeocodingByTypes={[
-        //   "locality",
-        //   "administrative_area_level_3",
-        // ]}
-        predefinedPlaces={[
-          {
-            description: "Mi ubicación",
-            geometry: { location: { lat: 0, lng: 0 } },
-          },
-        ]}
-        predefinedPlacesAlwaysVisible={true}
-        numberOfLines={2}
-        styles={{
-          textInputContainer: {
+        style={{
+          input: {
             borderRadius: 20,
-            paddingHorizontal: 7.5,
-            flexDirection: "row",
-            alignItems: "center",
-          },
-          textInput: {
-            height: 55,
+            backgroundColor: theme.backgroundColor,
+            borderColor: theme.textColor,
             color: theme.textColor,
-            fontSize: 15,
-            fontFamily: "Poppins-SemiBold",
-            flex: 1,
+          },
+          suggestionsContainer: {
+            backgroundColor: theme.backgroundColor,
+            position: "absolute",
+            width: "100%",
+            top: 50,
+            zIndex: 10,
+          },
+          suggestionText: {
+            main: { color: theme.textColor },
           },
           container: {
             backgroundColor: theme.backgroundColor,
-            borderRadius: 20,
-            borderWidth: 1,
-            borderColor: theme.neutral300,
-            overflow: "hidden",
-          },
-          predefinedPlacesDescription: {
-            color: colors.neutral.neutral300,
-          },
-          separator: {
-            height: 1,
-            backgroundColor: theme.neutral300,
-          },
-          row: {
-            marginTop: 5,
-            borderRadius: 10,
-            backgroundColor: theme.backgroundColor,
-            padding: 13,
-            height: 50,
-          },
-          description: {
-            fontFamily: "Poppins-Light",
-            fontWeight: "bold",
-            color: theme.textColor,
+            width: "100%",
           },
         }}
-      /> */}
+      />
+
       <TouchableOpacity
         style={styles.currentLocation}
         onPress={getByCurrentPosition}
       >
-        <View
-          style={[
-            styles.cicleMap,
-            //   {backgroundColor: isDark ? '#1b1b1b' : background},
-          ]}
-        >
+        <View style={[styles.cicleMap]}>
           {getLocation ? (
             <ActivityIndicator
               animating={true}

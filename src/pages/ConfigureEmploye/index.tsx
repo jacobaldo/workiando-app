@@ -1,33 +1,34 @@
-import React, {useContext} from 'react';
-import {View, ScrollView} from 'react-native';
-import {createStyles} from './styles';
-import {Typography} from '../../components/Typography';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import {colors} from '../../constants/colors';
-import useConfigureEmployes from './hooks';
-import {InputField} from '../../components/InputField';
-import {CategorySheet} from './CategorySheet';
-import {Textarea} from '../../components/Textarea';
-import {TypeEmployeSheet} from './TypeEmployeSheet';
-import {MyAppProps} from '../App/types';
-import {StackScreenProps} from '@react-navigation/stack';
-import {numberWithCommas} from '../../utils/currency/currency.utils';
-import {MembershipSheet} from './MembershipSheet';
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import { StackScreenProps } from "@react-navigation/stack";
+import React, { useContext } from "react";
+import { ScrollView, View } from "react-native";
 import {
   ActivityIndicator,
   Button,
   Card,
   Checkbox,
   Text,
-} from 'react-native-paper';
-import {ThemeContext} from '../../provider/ThemeProvider';
-import {SelectLocationSheet} from './SelectLocationSheet';
-import {spacings} from '../../constants/spacings';
+} from "react-native-paper";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { InputField } from "../../components/InputField";
+import { Textarea } from "../../components/Textarea";
+import { Typography } from "../../components/Typography";
+import { colors } from "../../constants/colors";
+import { spacings } from "../../constants/spacings";
+import { ThemeContext } from "../../provider/ThemeProvider";
+import { numberWithCommas } from "../../utils/currency/currency.utils";
+import { MyAppProps } from "../App/types";
+import { CategorySheet } from "./CategorySheet";
+import useConfigureEmployes from "./hooks";
+import { MembershipSheet } from "./MembershipSheet";
+import { SelectLocationSheet } from "./SelectLocationSheet";
+import { createStyles } from "./styles";
+import { TypeEmployeSheet } from "./TypeEmployeSheet";
 
-interface Props extends StackScreenProps<MyAppProps, 'ConfigureEmploye'> {}
-const ConfigureEmploye = ({navigation, route}: Props) => {
-  const {theme} = useContext(ThemeContext);
-  const {edit, data, admin = false} = route?.params ?? {};
+interface Props extends StackScreenProps<MyAppProps, "ConfigureEmploye"> {}
+const ConfigureEmploye = ({ navigation, route }: Props) => {
+  const { theme } = useContext(ThemeContext);
+  const { edit, data, admin = false } = route?.params ?? {};
   const styles = createStyles(theme);
   const {
     formik,
@@ -62,29 +63,29 @@ const ConfigureEmploye = ({navigation, route}: Props) => {
     admin,
   });
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <View style={styles.container1}>
         <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
           <View style={styles.namecompany}>
-            <Typography style={styles.text3} variant={{type: 'body2'}}>
+            <Typography style={styles.text3} variant={{ type: "body2" }}>
               Se Requiere
             </Typography>
 
             <InputField
               lastField
-              label={'Ingrese el puesto...'}
+              label={"Ingrese el puesto..."}
               value={formik.values.position}
-              onChange={formik.handleChange('position')}
+              onChange={formik.handleChange("position")}
               isError={!!formik.errors.position}
               errorValue={formik.errors.position}
             />
           </View>
           <View style={styles.namecompany}>
-            <Typography style={styles.text3} variant={{type: 'body2'}}>
+            <Typography style={styles.text3} variant={{ type: "body2" }}>
               Ingresa un descripción de tu anuncio
             </Typography>
             <Textarea
-              onChange={formik.handleChange('description')}
+              onChange={formik.handleChange("description")}
               value={formik.values.description}
               label="Descripción"
               variant="autoHeight"
@@ -109,10 +110,10 @@ const ConfigureEmploye = ({navigation, route}: Props) => {
             <InputField
               lastField
               onPress={() => setOpenBtnSheet(true)}
-              label={'Seleccionar categoría...'}
+              label={"Seleccionar categoría..."}
               value={formik.values.categorySelect}
               rightAdornment={
-                <Icon
+                <MaterialCommunityIcons
                   name="chevron-down"
                   size={20}
                   color={colors.secondary.secondary100}
@@ -121,20 +122,21 @@ const ConfigureEmploye = ({navigation, route}: Props) => {
             />
             <View
               style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              }}>
-              <View style={{width: '48%'}}>
+                flexDirection: "row",
+                justifyContent: "space-between",
+              }}
+            >
+              <View style={{ width: "48%" }}>
                 <InputField
                   lastField
                   onPress={() => setOpenEmployeBtnSheet(true)}
-                  label={'Tipo de Empleo*'}
+                  label={"Tipo de Empleo*"}
                   value={formik.values.typeEmploye}
                   // onChange={formik.handleChange('position')}
                   // editable={false}
                   // labelStyle={{fo: 12}}
                   rightAdornment={
-                    <Icon
+                    <MaterialCommunityIcons
                       name="chevron-down"
                       size={20}
                       color={colors.secondary.secondary100}
@@ -144,12 +146,12 @@ const ConfigureEmploye = ({navigation, route}: Props) => {
               </View>
 
               {formik.values.calculableAmount && (
-                <View style={{width: '48%'}}>
+                <View style={{ width: "48%" }}>
                   <InputField
                     lastField
-                    label={'Pago por mes'}
+                    label={"Pago por mes"}
                     value={formik.values.salary}
-                    onChange={formik.handleChange('salary')}
+                    onChange={formik.handleChange("salary")}
                     isError={!!formik.errors.salary}
                     errorValue={formik.errors.salary}
                     keyboardType="numeric"
@@ -158,47 +160,50 @@ const ConfigureEmploye = ({navigation, route}: Props) => {
               )}
             </View>
           </View>
-          <Text theme={theme} style={{marginHorizontal: spacings.s2}}>
+          <Text theme={theme} style={{ marginHorizontal: spacings.s2 }}>
             Cantidad que requiere
           </Text>
           <View
             style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignItems: "center",
               marginBottom: spacings.s2,
               marginHorizontal: spacings.s2,
               borderWidth: 1,
               borderRadius: spacings.s4,
               padding: spacings.s1,
-              width: '60%',
-            }}>
+              width: "60%",
+            }}
+          >
             <Button
               theme={theme}
               elevation={5}
               style={{
-                alignSelf: 'center',
+                alignSelf: "center",
                 borderRadius: 50,
               }}
               contentStyle={{
                 height: 40,
                 width: 60,
-                justifyContent: 'center',
-                alignItems: 'center',
+                justifyContent: "center",
+                alignItems: "center",
               }}
               labelStyle={{
                 fontSize: 25,
-                textAlign: 'center',
+                textAlign: "center",
                 lineHeight: 25,
               }}
-              onPress={() => setQuantity(prev => Math.max(1, prev - 1))}>
+              onPress={() => setQuantity((prev) => Math.max(1, prev - 1))}
+            >
               -
             </Button>
 
             <Text
               theme={theme}
-              style={{fontWeight: 'bold'}}
-              variant="titleMedium">
+              style={{ fontWeight: "bold" }}
+              variant="titleMedium"
+            >
               {`${quantity}`}
             </Text>
 
@@ -206,31 +211,33 @@ const ConfigureEmploye = ({navigation, route}: Props) => {
               theme={theme}
               elevation={5}
               style={{
-                alignSelf: 'center',
+                alignSelf: "center",
                 borderRadius: 50,
               }}
               contentStyle={{
                 height: 40,
                 width: 60,
-                justifyContent: 'center',
-                alignItems: 'center',
+                justifyContent: "center",
+                alignItems: "center",
               }}
               labelStyle={{
                 fontSize: 25,
-                textAlign: 'center',
+                textAlign: "center",
                 lineHeight: 25,
               }}
-              onPress={() => setQuantity(prev => prev + 1)}>
+              onPress={() => setQuantity((prev) => prev + 1)}
+            >
               +
             </Button>
           </View>
-          <Card style={{marginHorizontal: 16}} theme={theme} elevation={5}>
+          <Card style={{ marginHorizontal: 16 }} theme={theme} elevation={5}>
             <Card.Content style={styles.informationSlider}>
               <Button theme={theme} icon="map-marker">
                 <Text
                   theme={theme}
-                  style={{textDecorationLine: 'underline'}}
-                  variant="titleSmall">
+                  style={{ textDecorationLine: "underline" }}
+                  variant="titleSmall"
+                >
                   {address?.street}
                 </Text>
               </Button>
@@ -239,7 +246,8 @@ const ConfigureEmploye = ({navigation, route}: Props) => {
                 theme={theme}
                 elevation={5}
                 mode="contained"
-                onPress={onConfigLocation}>
+                onPress={onConfigLocation}
+              >
                 Cambiar
               </Button>
             </Card.Content>
@@ -249,17 +257,17 @@ const ConfigureEmploye = ({navigation, route}: Props) => {
             <View>
               <InputField
                 lastField
-                label={'Ingrese  nombre de anunciante...'}
+                label={"Ingrese  nombre de anunciante..."}
                 value={formik.values.nameuserJob}
-                onChange={formik.handleChange('nameuserJob')}
+                onChange={formik.handleChange("nameuserJob")}
                 isError={!!formik.errors.nameuserJob}
                 errorValue={formik.errors.nameuserJob}
               />
               <InputField
                 lastField
-                label={'Ingrese numero de contacto...'}
+                label={"Ingrese numero de contacto..."}
                 value={formik.values.phoneuserJob}
-                onChange={formik.handleChange('phoneuserJob')}
+                onChange={formik.handleChange("phoneuserJob")}
                 isError={!!formik.errors.phoneuserJob}
                 errorValue={formik.errors.phoneuserJob}
                 keyboardType="phone-pad"
@@ -269,31 +277,34 @@ const ConfigureEmploye = ({navigation, route}: Props) => {
           {loadingMembership ? (
             <ActivityIndicator theme={theme} animating={true} />
           ) : (
-            <Card style={{margin: 16}} theme={theme} elevation={5}>
+            <Card style={{ margin: 16 }} theme={theme} elevation={5}>
               <Card.Content style={styles.informationSlider}>
-                <Checkbox theme={theme} status={'checked'} />
-                <Typography bold style={styles.text3} variant={{type: 'h5'}}>
+                <Checkbox theme={theme} status={"checked"} />
+                <Typography bold style={styles.text3} variant={{ type: "h5" }}>
                   {/* {selectMembership?.name} */}
                   {formik.values.membership?.name}
                 </Typography>
-                <View style={{flexDirection: 'row', alignItems: 'baseline'}}>
+                <View style={{ flexDirection: "row", alignItems: "baseline" }}>
                   <Text
                     theme={theme}
-                    style={{fontWeight: 'bold'}}
-                    variant="titleSmall">{`S/ ${numberWithCommas(
-                    formik.values.membership?.price,
+                    style={{ fontWeight: "bold" }}
+                    variant="titleSmall"
+                  >{`S/ ${numberWithCommas(
+                    formik.values.membership?.price
                   )} /`}</Text>
                   <Text
                     theme={theme}
-                    style={{color: theme.colors.outline}}
-                    variant="labelSmall">{` ${formik.values.membership?.duration}dias`}</Text>
+                    style={{ color: theme.colors.outline }}
+                    variant="labelSmall"
+                  >{` ${formik.values.membership?.duration}dias`}</Text>
                 </View>
 
                 <Button
                   theme={theme}
                   elevation={5}
                   mode="contained"
-                  onPress={handleOpenEmployeSheet}>
+                  onPress={handleOpenEmployeSheet}
+                >
                   Cambiar
                 </Button>
               </Card.Content>
@@ -308,8 +319,9 @@ const ConfigureEmploye = ({navigation, route}: Props) => {
           loading={loadingPut}
           mode="contained"
           disabled={!formik.isValid}
-          onPress={() => formik.handleSubmit()}>
-          {edit ? ' Actualizar' : 'Siguiente'}
+          onPress={() => formik.handleSubmit()}
+        >
+          {edit ? " Actualizar" : "Siguiente"}
         </Button>
       </View>
       {formik.values.membership && (
@@ -354,7 +366,7 @@ const ConfigureEmploye = ({navigation, route}: Props) => {
         loading={loadingEmploye}
         selected={formik.values.idEmploye}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 
